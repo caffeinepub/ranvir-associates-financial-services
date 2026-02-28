@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Navy Deep — primary surface */
+    --navy-950: 0.15 0.04 265;
+    --navy-900: 0.18 0.05 265;
+    --navy-800: 0.22 0.055 265;
+    --navy-700: 0.28 0.06 265;
+
+    /* Gold/Amber — accent */
+    --gold-500: 0.78 0.17 78;
+    --gold-400: 0.84 0.15 82;
+    --gold-300: 0.90 0.12 86;
+
+    /* Neutral slate */
+    --slate-50: 0.985 0.004 265;
+    --slate-100: 0.96 0.006 265;
+    --slate-200: 0.92 0.008 265;
+    --slate-400: 0.68 0.012 265;
+    --slate-600: 0.48 0.015 265;
+    --slate-800: 0.26 0.018 265;
+
+    /* Semantic tokens — light mode (white-section default) */
+    --background: 0.985 0.004 265;
+    --foreground: 0.15 0.04 265;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.04 265;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.04 265;
+
+    /* Primary = navy */
+    --primary: 0.18 0.05 265;
+    --primary-foreground: 0.985 0.004 265;
+
+    /* Secondary = light slate */
+    --secondary: 0.96 0.006 265;
+    --secondary-foreground: 0.18 0.05 265;
+
+    /* Accent = gold */
+    --accent: 0.78 0.17 78;
+    --accent-foreground: 0.15 0.04 265;
+
+    --muted: 0.96 0.006 265;
+    --muted-foreground: 0.48 0.015 265;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.90 0.008 265;
+    --input: 0.90 0.008 265;
+    --ring: 0.78 0.17 78;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  .dark {
+    --background: 0.15 0.04 265;
+    --foreground: 0.985 0.004 265;
+    --card: 0.18 0.05 265;
+    --card-foreground: 0.985 0.004 265;
+    --popover: 0.22 0.055 265;
+    --popover-foreground: 0.985 0.004 265;
+    --primary: 0.78 0.17 78;
+    --primary-foreground: 0.15 0.04 265;
+    --secondary: 0.22 0.055 265;
+    --secondary-foreground: 0.985 0.004 265;
+    --accent: 0.84 0.15 82;
+    --accent-foreground: 0.15 0.04 265;
+    --muted: 0.22 0.055 265;
+    --muted-foreground: 0.68 0.012 265;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.205 0 0;
+    --border: 1 0 0 / 10%;
+    --input: 1 0 0 / 15%;
+    --ring: 0.78 0.17 78;
+
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+
+    --sidebar: 0.205 0 0;
+    --sidebar-foreground: 0.985 0 0;
+    --sidebar-primary: 0.488 0.243 264.376;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.269 0 0;
+    --sidebar-accent-foreground: 0.985 0 0;
+    --sidebar-border: 1 0 0 / 10%;
+    --sidebar-ring: 0.439 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-mono-dm {
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Navy section background */
+  .bg-navy {
+    background-color: oklch(var(--navy-950));
+  }
+  .bg-navy-800 {
+    background-color: oklch(var(--navy-800));
+  }
+  .text-gold {
+    color: oklch(var(--gold-500));
+  }
+  .text-gold-light {
+    color: oklch(var(--gold-300));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold-500));
+  }
+  .border-gold {
+    border-color: oklch(var(--gold-500));
+  }
+
+  /* Geometric dot grid pattern */
+  .dot-grid {
+    background-image: radial-gradient(circle, oklch(1 0 0 / 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* Diagonal lines pattern */
+  .diagonal-lines {
+    background-image: repeating-linear-gradient(
+      45deg,
+      oklch(1 0 0 / 0.03) 0,
+      oklch(1 0 0 / 0.03) 1px,
+      transparent 0,
+      transparent 50%
+    );
+    background-size: 12px 12px;
+  }
+
+  /* Section number decoration */
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 800;
+    font-size: clamp(6rem, 15vw, 14rem);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* Gold underline accent */
+  .gold-underline {
+    position: relative;
+  }
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: oklch(var(--gold-500));
+    border-radius: 2px;
+  }
+
+  /* Hover lift */
+  .hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px oklch(0.15 0.04 265 / 0.15);
+  }
+
+  /* Fade-in animation */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  .animate-delay-100 { animation-delay: 0.1s; }
+  .animate-delay-200 { animation-delay: 0.2s; }
+  .animate-delay-300 { animation-delay: 0.3s; }
+  .animate-delay-400 { animation-delay: 0.4s; }
+  .animate-delay-500 { animation-delay: 0.5s; }
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: oklch(1 0 0 / 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.12);
+  }
+}
